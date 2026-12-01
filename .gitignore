@@ -1,0 +1,53 @@
+# Python environments
+venv/
+.venv/
+env/
+ENV/
+cpt venv310/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Secrets
+.env
+.env.*
+/data/.secret_key
+
+# EEG recordings
+*.set
+*.edf
+!data/sample/sample_eeg.edf
+*.fif
+*.fif.gz
+
+# Database and backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# Downloaded dataset cache
+models/ds004504_features.csv
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+
+# IDE
+.vscode/
+.idea/
+venv310/
+*.db*
+.claude/
+# Generated model cache and logs
+models/ds004504_features.csv
+models/train_run.log
+
+# Python bytecode
+*.pyc
+
+/data/uploads/
+/models/_ds_tmp/

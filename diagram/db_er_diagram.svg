@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="820" viewBox="0 0 1120 820">
+<rect width="1120" height="820" fill="#f8fafc"/>
+<text x="60" y="40" font-size="24" font-weight="800" fill="#0f172a" font-family="Segoe UI,Arial,sans-serif">NeuroDetect — Entity-Relationship Diagram</text>
+<text x="60" y="60" font-size="12.5" fill="#64748b" font-family="Segoe UI,Arial,sans-serif">SQLite database  ·  neurodetect.db  ·  doctor-centred screening model</text>
+<path d="M360 320 H550 V150 H740" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<path d="M360 410 H550 V560 H740" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<path d="M900 320 V430" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<text x="370" y="313" font-size="14" font-weight="700" fill="#0e7490" font-family="Segoe UI,Arial,sans-serif">1</text>
+<text x="722" y="143" font-size="14" font-weight="700" text-anchor="end" fill="#0d9488" font-family="Segoe UI,Arial,sans-serif">N</text>
+<text x="370" y="403" font-size="14" font-weight="700" fill="#0e7490" font-family="Segoe UI,Arial,sans-serif">1</text>
+<text x="722" y="553" font-size="14" font-weight="700" text-anchor="end" fill="#4f46e5" font-family="Segoe UI,Arial,sans-serif">N</text>
+<text x="908" y="336" font-size="14" font-weight="700" fill="#0d9488" font-family="Segoe UI,Arial,sans-serif">1</text>
+<text x="908" y="424" font-size="14" font-weight="700" fill="#4f46e5" font-family="Segoe UI,Arial,sans-serif">N</text>
+<rect x="60" y="250" width="300" height="236" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M60 260 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v34 h-300 z" fill="#0e7490"/>
+<text x="76" y="277" font-size="17" font-weight="700" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif">users</text>
+<text x="76" y="291" font-size="10.5" fill="#ffffff" opacity="0.85" font-family="Segoe UI,Arial,sans-serif">doctor / clinician accounts</text>
+<rect x="72" y="298.0" width="26" height="16" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="85.0" y="309.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e" font-family="Segoe UI,Arial,sans-serif">PK</text>
+<text x="116" y="310.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">id</text>
+<text x="346" y="310.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">INTEGER</text>
+<line x1="70" y1="318.0" x2="350" y2="318.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="116" y="334.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">full_name</text>
+<text x="346" y="334.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">TEXT</text>
+<line x1="70" y1="342.0" x2="350" y2="342.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="116" y="358.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">email</text>
+<text x="346" y="358.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">TEXT</text>
+<line x1="70" y1="366.0" x2="350" y2="366.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="116" y="382.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">password_hash</text>
+<text x="346" y="382.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">TEXT</text>
+<line x1="70" y1="390.0" x2="350" y2="390.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="116" y="406.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">role</text>
+<text x="346" y="406.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">TEXT</text>
+<line x1="70" y1="414.0" x2="350" y2="414.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="116" y="430.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">hospital</text>
+<text x="346" y="430.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">TEXT</text>
+<line x1="70" y1="438.0" x2="350" y2="438.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="116" y="454.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">phone</text>
+<text x="346" y="454.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">TEXT</text>
+<line x1="70" y1="462.0" x2="350" y2="462.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="116" y="478.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">created_at</text>
+<text x="346" y="478.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">TEXT</text>
+<rect x="740" y="60" width="320" height="260" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M740 70 a10 10 0 0 1 10 -10 h300 a10 10 0 0 1 10 10 v34 h-320 z" fill="#0d9488"/>
+<text x="756" y="87" font-size="17" font-weight="700" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif">patients</text>
+<text x="756" y="101" font-size="10.5" fill="#ffffff" opacity="0.85" font-family="Segoe UI,Arial,sans-serif">owned by one doctor</text>
+<rect x="752" y="108.0" width="26" height="16" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="765.0" y="119.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e" font-family="Segoe UI,Arial,sans-serif">PK</text>
+<text x="796" y="120.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">id</text>
+<text x="1046" y="120.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">INTEGER</text>
+<line x1="750" y1="128.0" x2="1050" y2="128.0" stroke="#eef2f7" stroke-width="1"/>
+<rect x="752" y="132.0" width="26" height="16" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>
+<text x="765.0" y="143.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af" font-family="Segoe UI,Arial,sans-serif">FK</text>
+<text x="796" y="144.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">doctor_id</text>
+<text x="1046" y="144.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">INTEGER</text>
+<line x1="750" y1="152.0" x2="1050" y2="152.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="796" y="168.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">patient_code</text>
+<text x="1046" y="168.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">TEXT</text>
+<line x1="750" y1="176.0" x2="1050" y2="176.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="796" y="192.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">full_name</text>
+<text x="1046" y="192.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">TEXT</text>
+<line x1="750" y1="200.0" x2="1050" y2="200.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="796" y="216.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">age</text>
+<text x="1046" y="216.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">INTEGER</text>
+<line x1="750" y1="224.0" x2="1050" y2="224.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="796" y="240.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">gender</text>
+<text x="1046" y="240.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">TEXT</text>
+<line x1="750" y1="248.0" x2="1050" y2="248.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="796" y="264.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">contact</text>
+<text x="1046" y="264.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">TEXT</text>
+<line x1="750" y1="272.0" x2="1050" y2="272.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="796" y="288.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">notes</text>
+<text x="1046" y="288.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">TEXT</text>
+<line x1="750" y1="296.0" x2="1050" y2="296.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="796" y="312.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">created_at</text>
+<text x="1046" y="312.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">TEXT</text>
+<rect x="740" y="430" width="320" height="260" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M740 440 a10 10 0 0 1 10 -10 h300 a10 10 0 0 1 10 10 v34 h-320 z" fill="#4f46e5"/>
+<text x="756" y="457" font-size="17" font-weight="700" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif">analyses</text>
+<text x="756" y="471" font-size="10.5" fill="#ffffff" opacity="0.85" font-family="Segoe UI,Arial,sans-serif">EEG screening history</text>
+<rect x="752" y="478.0" width="26" height="16" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="765.0" y="489.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e" font-family="Segoe UI,Arial,sans-serif">PK</text>
+<text x="796" y="490.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">id</text>
+<text x="1046" y="490.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">INTEGER</text>
+<line x1="750" y1="498.0" x2="1050" y2="498.0" stroke="#eef2f7" stroke-width="1"/>
+<rect x="752" y="502.0" width="26" height="16" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>
+<text x="765.0" y="513.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af" font-family="Segoe UI,Arial,sans-serif">FK</text>
+<text x="796" y="514.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">user_id</text>
+<text x="1046" y="514.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">INTEGER</text>
+<line x1="750" y1="522.0" x2="1050" y2="522.0" stroke="#eef2f7" stroke-width="1"/>
+<rect x="752" y="526.0" width="34" height="16" rx="4" fill="#e0e7ff" stroke="#6366f1" stroke-width="1"/>
+<text x="769.0" y="537.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#3730a3" font-family="Segoe UI,Arial,sans-serif">FK?</text>
+<text x="796" y="538.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">patient_id</text>
+<text x="1046" y="538.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">INTEGER</text>
+<line x1="750" y1="546.0" x2="1050" y2="546.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="796" y="562.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">filename</text>
+<text x="1046" y="562.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">TEXT</text>
+<line x1="750" y1="570.0" x2="1050" y2="570.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="796" y="586.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">file_meta</text>
+<text x="1046" y="586.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">JSON</text>
+<line x1="750" y1="594.0" x2="1050" y2="594.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="796" y="610.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">features</text>
+<text x="1046" y="610.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">JSON</text>
+<line x1="750" y1="618.0" x2="1050" y2="618.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="796" y="634.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">alz_result</text>
+<text x="1046" y="634.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">JSON</text>
+<line x1="750" y1="642.0" x2="1050" y2="642.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="796" y="658.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">dep_result</text>
+<text x="1046" y="658.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">JSON</text>
+<line x1="750" y1="666.0" x2="1050" y2="666.0" stroke="#eef2f7" stroke-width="1"/>
+<text x="796" y="682.5" font-size="13" fill="#1e293b" font-family="Segoe UI,Arial,sans-serif">created_at</text>
+<text x="1046" y="682.5" font-size="11.5" text-anchor="end" fill="#64748b" font-family="Consolas,monospace">TEXT</text>
+<rect x="60" y="540" width="470" height="240" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="78" y="568" font-size="14" font-weight="700" fill="#0f172a" font-family="Segoe UI,Arial,sans-serif">Legend</text>
+<rect x="78" y="585" width="26" height="16" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/><text x="91.0" y="596.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#92400e" font-family="Segoe UI,Arial,sans-serif">PK</text><text x="116" y="597" font-size="12.5" fill="#334155" font-family="Segoe UI,Arial,sans-serif">Primary key</text>
+<rect x="78" y="609" width="26" height="16" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/><text x="91.0" y="620.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e40af" font-family="Segoe UI,Arial,sans-serif">FK</text><text x="116" y="621" font-size="12.5" fill="#334155" font-family="Segoe UI,Arial,sans-serif">Foreign key</text>
+<rect x="78" y="633" width="34" height="16" rx="4" fill="#e0e7ff" stroke="#6366f1" stroke-width="1"/><text x="95.0" y="644.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#3730a3" font-family="Segoe UI,Arial,sans-serif">FK?</text><text x="124" y="645" font-size="12.5" fill="#334155" font-family="Segoe UI,Arial,sans-serif">Optional foreign key (NULL allowed)</text>
+<text x="78" y="669" font-size="12.5" fill="#334155" font-family="Segoe UI,Arial,sans-serif">1 ── N   one-to-many</text>
+<text x="78" y="698" font-size="14" font-weight="700" fill="#0f172a" font-family="Segoe UI,Arial,sans-serif">Relationships</text>
+<text x="78" y="722" font-size="11.5" fill="#475569" font-family="Segoe UI,Arial,sans-serif">users.id  →  patients.doctor_id            (one doctor, many patients)</text>
+<text x="78" y="744" font-size="11.5" fill="#475569" font-family="Segoe UI,Arial,sans-serif">users.id  →  analyses.user_id               (one doctor, many analyses)</text>
+<text x="78" y="766" font-size="11.5" fill="#475569" font-family="Segoe UI,Arial,sans-serif">patients.id → analyses.patient_id           (one patient, many analyses · optional)</text>
+</svg>

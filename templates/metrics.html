@@ -1,0 +1,276 @@
+{% extends "base.html" %} {% block title %}Model Metrics – NeuroDetect{%
+endblock %} {% block content %}
+<div class="container section" style="padding-top: 34px">
+  <div class="eyebrow">Model performance</div>
+  <h2 style="margin-bottom: 4px">Alzheimer's Classifier Metrics</h2>
+  <p class="muted">
+    {{ metrics.model if metrics else '' }} · {{ metrics.scaler if metrics else
+    '' }}
+  </p>
+
+  {% if not metrics %}
+  <div class="alert warning">
+    No metrics found. Train the model with
+    <span class="mono">python models/train_model.py</span> to generate
+    <span class="mono">models/model_metrics.json</span>.
+  </div>
+  {% else %}
+
+  <div class="infobox" style="margin-bottom: 22px">
+    <div><b>Training summary.</b> {{ metrics.training_note }}</div>
+  </div>
+
+  <div class="card" style="margin-bottom: 18px">
+    <div class="section-heading-row">
+      <div>
+        <div class="eyebrow">Evaluation design</div>
+        <h3>Dataset &amp; Split Transparency</h3>
+      </div>
+      <a class="btn btn-ghost btn-small" href="{{ url_for('api_metrics') }}"
+        >Download Metrics JSON</a
+      >
+    </div>
+    <div class="metric-cards compact-metrics">
+      <div class="metric">
+        <div class="v">{{ metrics.n_subjects }}</div>
+        <div class="k">Total subjects</div>
+      </div>
+      <div class="metric">
+        <div class="v">
+          {{ metrics.n_ad_subjects }} / {{ metrics.n_control_subjects }}
+        </div>
+        <div class="k">Alzheimer's / Control</div>
+      </div>
+      <div class="metric">
+        <div class="v">{{ metrics.n_train }} / {{ metrics.n_test }}</div>
+        <div class="k">Train / test epochs</div>
+      </div>
+      <div class="metric">
+        <div class="v">
+          {{ metrics.n_subjects_train }} / {{ metrics.n_subjects_test }}
+        </div>
+        <div class="k">Train / held-out subjects</div>
+      </div>
+    </div>
+    <div class="infobox" style="margin-top: 14px">
+      <div class="pill">
+        <b>Training:</b> fit candidate pipelines on training subjects
+      </div>
+      <div class="pill">
+        <b>Validation:</b> {{ metrics.cv_repeats }}×{{ metrics.cv_folds }}
+        grouped CV, training subjects only
+      </div>
+      <div class="pill"><b>Test:</b> held-out subjects evaluated once</div>
+    </div>
+  </div>
+
+  <!-- Headline accuracy cards -->
+  <div class="metric-cards">
+    <div class="metric">
+      <div class="v">{{ (metrics.train_accuracy*100)|round(1) }}%</div>
+      <div class="k">Training Accuracy (epoch)</div>
+    </div>
+    <div class="metric">
+      <div class="v">{{ (metrics.test_accuracy*100)|round(1) }}%</div>
+      <div class="k">Test Accuracy (epoch)</div>
+    </div>
+    <div class="metric">
+      <div class="v">{{ (metrics.error_rate*100)|round(1) }}%</div>
+      <div class="k">Error Rate (epoch)</div>
+    </div>
+  </div>
+
+  <div class="metric-cards" style="margin-top: 16px">
+    <div class="metric">
+      <div class="v">{{ (metrics.precision*100)|round(1) }}%</div>
+      <div class="k">Precision</div>
+    </div>
+    <div class="metric">
+      <div class="v">{{ (metrics.recall*100)|round(1) }}%</div>
+      <div class="k">Recall (Sensitivity)</div>
+    </div>
+    <div class="metric">
+      <div class="v">{{ (metrics.f1*100)|round(1) }}%</div>
+      <div class="k">F1 Score</div>
+    </div>
+  </div>
+
+  <div class="metric-cards" style="margin-top: 16px">
+    <div class="metric">
+      <div class="v">{{ (metrics.cv_mean*100)|round(1) }}%</div>
+      <div class="k">
+        CV Balanced Acc (subject-level{% if metrics.cv_repeats %}, {{
+        metrics.cv_repeats }}×{{ metrics.cv_folds }}{% endif %})
+      </div>
+    </div>
+    <div class="metric">
+      <div class="v">±{{ (metrics.cv_std*100)|round(1) }}%</div>
+      <div class="k">CV Std. Dev.</div>
+    </div>
+    <div class="metric">
+      <div class="v">{{ metrics.roc.auc|round(3) }}</div>
+      <div class="k">ROC AUC (held-out)</div>
+    </div>
+  </div>
+
+  <div class="metric-cards" style="margin-top: 16px">
+    <div class="metric">
+      <div class="v">
+        {{ (metrics.subject_level_test_accuracy*100)|round(1) }}%
+      </div>
+      <div class="k">Subject-level Test Accuracy</div>
+    </div>
+    <div class="metric">
+      <div class="v">
+        {{ metrics.n_subjects_train }} / {{ metrics.n_subjects_test }}
+      </div>
+      <div class="k">Train / Test Subjects</div>
+    </div>
+    <div class="metric">
+      <div class="v" style="font-size: 1rem">{{ metrics.best_model }}</div>
+      <div class="k">Selected Model</div>
+    </div>
+  </div>
+  <!-- Charts -->
+  <div class="grid grid-2 section" style="padding-top: 34px">
+    {% if charts %}
+    <div class="card">
+      <h3>Model Evaluation Curve</h3>
+      <img
+        class="chart-img"
+        src="{{ charts.cv_curve }}"
+        alt="Cross-validation curve"
+      />
+      <p class="muted" style="font-size: 0.84rem; margin-bottom: 0">
+        Repeated subject-grouped cross-validation on the training subjects,
+        scored per fold by subject-level balanced accuracy.
+      </p>
+    </div>
+    <div class="card">
+      <h3>ROC Curve</h3>
+      <img class="chart-img" src="{{ charts.roc }}" alt="ROC curve" />
+    </div>
+    <div class="card">
+      <h3>Feature Contribution</h3>
+      <img
+        class="chart-img"
+        src="{{ charts.feature_comparison }}"
+        alt="Feature comparison"
+      />
+      <p class="muted" style="font-size: 0.84rem; margin-bottom: 0">
+        Class-mean values for the most discriminative features; the deployed
+        model may select a subset of the full {{ metrics.n_features }}-feature
+        vector.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Confusion Matrix</h3>
+      <img
+        class="chart-img"
+        src="{{ charts.confusion }}"
+        alt="Confusion matrix"
+      />
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Confusion matrix numeric -->
+  {% set cm = metrics.confusion_matrix %}
+  <div class="card">
+    <h3>Confusion Matrix (held-out test set, n = {{ metrics.n_test }})</h3>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Predicted Control</th>
+            <th>Predicted Abnormal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Actual Control</b></td>
+            <td class="val">TN = {{ cm.tn }}</td>
+            <td class="val">FP = {{ cm.fp }}</td>
+          </tr>
+          <tr>
+            <td><b>Actual Abnormal</b></td>
+            <td class="val">FN = {{ cm.fn }}</td>
+            <td class="val">TP = {{ cm.tp }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="infobox" style="margin-top: 14px">
+      <div class="pill">
+        Accuracy <b>{{ (metrics.test_accuracy*100)|round(1) }}%</b>
+      </div>
+      <div class="pill">
+        Precision <b>{{ (metrics.precision*100)|round(1) }}%</b>
+      </div>
+      <div class="pill">Recall <b>{{ (metrics.recall*100)|round(1) }}%</b></div>
+      <div class="pill">F1 <b>{{ (metrics.f1*100)|round(1) }}%</b></div>
+    </div>
+    <p
+      class="muted"
+      style="font-size: 0.84rem; margin-top: 12px; margin-bottom: 0"
+    >
+      All values above are computed from this model's predictions on the real
+      held-out test split (no hand-entered numbers). Trained: {{
+      metrics.generated_at[:19].replace('T',' ') }} UTC.
+    </p>
+  </div>
+
+  <div class="card" style="margin-top: 18px">
+    <h3>Selected Model Features ({{ metrics.selected_features|length }})</h3>
+    <p class="muted">
+      Selected inside the leakage-safe training pipeline. The live app still
+      constructs the full fixed {{ metrics.n_features }}-feature vector in its
+      original order.
+    </p>
+    <div class="chips">
+      {% for feature in metrics.selected_features %}<span class="chip"
+        >{{ feature }}</span
+      >{% endfor %}
+    </div>
+  </div>
+
+  {% if metrics.candidate_comparison %}
+  <div class="card" style="margin-top: 18px">
+    <h3>Actual Candidate-model Comparison</h3>
+    <p class="muted">
+      Sorted results saved by the existing training run. Selection used
+      train-only subject-grouped balanced accuracy; the held-out test did not
+      choose the winner.
+    </p>
+    <div class="table-wrap">
+      <table class="tbl compact-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Features</th>
+            <th>CV subject balanced acc.</th>
+            <th>CV epoch AUC</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in metrics.candidate_comparison %}
+          <tr>
+            <td><b>{{ row.model }}</b></td>
+            <td>{{ row.features }}</td>
+            <td class="val">
+              {{ (row.cv_subject_balanced_acc*100)|round(2) }}% ± {{
+              (row.cv_subject_balanced_acc_std*100)|round(2) }}%
+            </td>
+            <td class="val">{{ row.cv_epoch_auc }}</td>
+            <td>{{ 'Selected' if row.is_best else 'Compared' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %} {% endif %}
+</div>
+{% endblock %}

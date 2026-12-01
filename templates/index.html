@@ -1,0 +1,138 @@
+{% extends "base.html" %} {% block title %}NeuroDetect – AI-Powered EEG
+Analysis{% endblock %} {% block content %}
+<div class="container">
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow">EEG • Signal Processing • Machine Learning</div>
+      <h1>EEG Analysis for <span class="grad">Early Screening</span></h1>
+      <p>
+        NeuroDetect is an EEG-based screening-support system that analyzes
+        brainwave biomarkers using signal processing and machine learning to
+        identify Alzheimer's-related abnormalities and depression-related risk
+        patterns.
+      </p>
+      <div class="cta">
+        <a
+          class="btn btn-primary btn-lg"
+          href="{{ url_for('dashboard') if logged_in else url_for('login') }}"
+        >
+          Start EEG Analysis
+        </a>
+        <a class="btn btn-ghost btn-lg" href="{{ url_for('about') }}"
+          >Learn More</a
+        >
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg
+        viewBox="0 0 520 340"
+        width="100%"
+        height="100%"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label="EEG brain visual"
+      >
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0e2740" />
+            <stop offset="1" stop-color="#0a1428" />
+          </linearGradient>
+          <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#22d3ee" />
+            <stop offset="1" stop-color="#2dd4bf" />
+          </linearGradient>
+        </defs>
+        <rect width="520" height="340" fill="url(#g1)" />
+        <g opacity=".9" fill="none" stroke-width="2">
+          <path
+            stroke="#22d3ee"
+            d="M20 90 h60 l12 -34 14 66 12 -46 12 26 h70 l14 -20 12 40 14 -30 h190"
+          />
+          <path
+            stroke="#2dd4bf"
+            d="M20 170 h50 l14 -40 14 74 12 -54 14 34 h60 l14 -24 12 46 14 -34 h200"
+          />
+          <path
+            stroke="#f472b6"
+            d="M20 250 h70 l12 -28 14 54 12 -40 12 22 h80 l14 -18 12 34 14 -26 h160"
+          />
+        </g>
+        <g fill="#22d3ee">
+          <circle cx="92" cy="56" r="3" />
+          <circle cx="106" cy="122" r="3" />
+        </g>
+        <g fill="#f472b6"><circle cx="118" cy="276" r="3" /></g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- KEY FEATURES -->
+  <section class="section">
+    <div class="eyebrow">Capabilities</div>
+    <h2>Key Features</h2>
+    <p class="lead">
+      A complete, connected EEG screening workflow — from upload to report.
+    </p>
+    <div class="grid grid-3">
+      {% set feats = [ ('📤','Automated EEG Upload','Upload and validate EEG
+      recordings (EDF, BDF, SET, FIF, GDF, VHDR).'), ('📈','EEG Signal
+      Visualization','Visualize the actual uploaded EEG waveform across an
+      11-channel 10–20 montage.'), ('🧬','EEG Biomarker Extraction','Extract
+      regional band-power, coherence and asymmetry features with SciPy.'),
+      ('🧠',"Alzheimer's Screening",'Cross-validated, explainable ML
+      classification over 10-second epochs.'), ('💧','Depression Risk
+      Analysis','Alpha-asymmetry biomarker for depression-related risk
+      indication.'), ('📄','PDF Report Generation','Generate a detailed,
+      shareable analysis report.') ] %} {% for ic,title,desc in feats %}
+      <div class="feature">
+        <div class="ic">{{ ic }}</div>
+        <h4>{{ title }}</h4>
+        <p>{{ desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- TOOLS & TECH -->
+  <section class="section">
+    <div class="eyebrow">Stack</div>
+    <h2>Tools &amp; Technologies</h2>
+    <p class="lead">Built on a Python scientific-computing and web stack.</p>
+    <div class="grid grid-3">
+      <div class="card tech-group">
+        <h4>Programming &amp; ML</h4>
+        <div class="chips">
+          <span class="chip">Python 3.10.9</span
+          ><span class="chip">Scikit-learn</span> <span class="chip">NumPy</span
+          ><span class="chip">Pandas</span><span class="chip">Joblib</span>
+        </div>
+      </div>
+      <div class="card tech-group">
+        <h4>EEG Processing</h4>
+        <div class="chips">
+          <span class="chip">MNE-Python</span><span class="chip">SciPy</span>
+        </div>
+      </div>
+      <div class="card tech-group">
+        <h4>Web</h4>
+        <div class="chips">
+          <span class="chip">Flask</span><span class="chip">HTML</span>
+          <span class="chip">CSS</span><span class="chip">JavaScript</span>
+        </div>
+      </div>
+      <div class="card tech-group">
+        <h4>Visualization</h4>
+        <div class="chips"><span class="chip">Matplotlib</span></div>
+      </div>
+      <div class="card tech-group">
+        <h4>Reporting</h4>
+        <div class="chips"><span class="chip">html2pdf.js</span></div>
+      </div>
+      <div class="card tech-group">
+        <h4>Environment</h4>
+        <div class="chips"><span class="chip">Anaconda</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

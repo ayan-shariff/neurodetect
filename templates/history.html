@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ (patient.full_name ~ ' – History') if patient else 'Analysis History' }} – NeuroDetect{% endblock %}
+{% block content %}
+<div class="container section" style="padding-top:34px">
+
+  {% if scope == 'patient' and patient %}
+    <div class="eyebrow">Patient history</div>
+    <h2 style="margin-bottom:4px">{{ patient.full_name }}
+      <span class="mono muted" style="font-size:1rem">({{ patient.patient_code }})</span></h2>
+    <p class="muted">All EEG analyses recorded for this patient.
+      <a href="{{ url_for('patient_detail', patient_id=patient.id) }}">Back to profile</a>.</p>
+  {% else %}
+    <div class="eyebrow">History</div>
+    <h2 style="margin-bottom:4px">Analysis History</h2>
+    <p class="muted">All EEG analyses under your account. Records marked
+      <b>Unassigned</b> predate patient management and are kept for reference.</p>
+  {% endif %}
+
+  <div class="card">
+    {% if analyses %}
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>#</th><th>Date</th>
+            {% if scope != 'patient' %}<th>Patient</th>{% endif %}
+            <th>EEG File</th><th>Alzheimer's</th><th>Depression</th>
+            <th style="text-align:right">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in analyses %}
+          <tr>
+            <td class="mono">#{{ a.id }}</td>
+            <td>{{ a.created_at[:19].replace('T',' ') }}</td>
+            {% if scope != 'patient' %}
+            <td>
+              {% if a.patient_id and a.patient_name %}
+                <a href="{{ url_for('patient_detail', patient_id=a.patient_id) }}">{{ a.patient_name }}</a>
+                <span class="mono muted">({{ a.patient_code }})</span>
+              {% else %}
+                <span class="muted">Unassigned</span>
+              {% endif %}
+            </td>
+            {% endif %}
+            <td>{{ a.filename }}</td>
+            <td>{% if a.alz_result %}{{ a.alz_result.overall_result }}
+                   ({{ a.alz_result.abnormality_percentage|round(1) }}%){% else %}—{% endif %}</td>
+            <td>{% if a.dep_result %}{{ a.dep_result.risk_level }}{% else %}—{% endif %}</td>
+            <td style="text-align:right">
+              <a class="btn btn-ghost" href="{{ url_for('results', analysis_id=a.id) }}">View</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="muted">No analyses recorded yet.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

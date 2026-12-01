@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+{% block title %}Report – NeuroDetect{% endblock %}
+{% block head %}
+<style>
+  /* Light "paper" surface so the exported PDF is print-friendly. */
+  .paper{background:#ffffff;color:#1a2233;border-radius:14px;padding:34px 38px;max-width:820px;margin:0 auto;
+    box-shadow:var(--shadow)}
+  .paper h1,.paper h2,.paper h3,.paper h4{color:#0f2740}
+  .paper p,.paper td,.paper th,.paper li{color:#26344a}
+  .paper .rule{height:3px;background:linear-gradient(90deg,#0891b2,#14b8a6);border-radius:3px;margin:8px 0 18px}
+  .paper .r-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .paper .r-brand{font-size:1.5rem;font-weight:800;color:#0e2740}
+  .paper .r-brand span{color:#0891b2}
+  .paper table{width:100%;border-collapse:collapse;margin:8px 0}
+  .paper table th,.paper table td{border:1px solid #d5deea;padding:8px 10px;text-align:left;font-size:.92rem}
+  .paper table th{background:#eef4fb;color:#0f2740}
+  .paper .val{text-align:right;font-family:Consolas,monospace}
+  .paper .kv{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;font-size:.94rem;margin:10px 0}
+  .paper .kv div:nth-child(odd){color:#5b6b82;font-weight:600}
+  .paper .verdict-line{font-size:1.2rem;font-weight:800;margin:6px 0}
+  .paper .abn{color:#be123c} .paper .norm{color:#047857}
+  .paper .r-foot{margin-top:22px;border-top:1px solid #d5deea;padding-top:12px;color:#6b7a90;font-size:.8rem}
+  .paper img{width:100%;border:1px solid #d5deea;border-radius:8px;background:#0b1220}
+  .paper .img-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .paper .warning-box{border:1px solid #d97706;background:#fff7ed;color:#7c2d12;border-radius:8px;padding:10px 12px;margin:8px 0;font-size:.84rem}
+  .paper .quality-good{color:#047857}.paper .quality-warn{color:#b45309}.paper .quality-poor{color:#be123c}
+  .paper .page-break{break-before:page;page-break-before:always}
+  .paper .avoid-break{break-inside:avoid;page-break-inside:avoid}
+  .paper .small{font-size:.8rem;color:#5b6b82}
+  @media print{.no-print{display:none!important} body{background:#fff}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="container section" style="padding-top:26px">
+  <div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;align-items:center">
+    <button class="btn btn-primary" id="btnPdf">⬇ Download PDF</button>
+    <button class="btn btn-ghost" id="btnPrint">Print</button>
+    <a class="btn btn-ghost" href="{{ url_for('results', analysis_id=a.id) }}">Back to Result</a>
+  </div>
+
+  {% set alz = a.alz_result %}
+  {% set dep = a.dep_result %}
+
+  <div class="paper" id="report">
+    <div class="r-head">
+      <div>
+        <div class="r-brand">Neuro<span>Detect</span></div>
+        <div style="color:#5b6b82">Patient EEG Analysis Report</div>
+      </div>
+      <div style="text-align:right;font-size:.88rem;color:#5b6b82">
+        Report ID: <b>#{{ a.id }}</b><br>Generated: {{ a.created_at[:19].replace('T',' ') }} UTC
+      </div>
+    </div>
+    <div class="rule"></div>
+
+    <h3>Patient &amp; Recording Information</h3>
+    <div class="kv">
+      <div>Patient / Subject</div><div>{{ patient.full_name if patient else 'Unassigned (legacy record)' }}</div>
+      {% if patient %}
+      <div>Patient Code</div><div>{{ patient.patient_code }}</div>
+      <div>Age / Gender</div><div>{{ patient.age if patient.age is not none else '—' }} / {{ patient.gender or '—' }}</div>
+      {% endif %}
+      <div>Reporting Doctor</div><div>{{ ('Dr. ' ~ user.full_name) if user else '—' }}{{ ' · ' ~ user.hospital if user and user.hospital else '' }}</div>
+      <div>EEG File</div><div>{{ a.filename }}</div>
+      <div>Recording Duration</div><div>{{ meta.duration_sec|round(1) if meta.duration_sec else '—' }} s</div>
+      <div>Sampling Rate</div><div>{{ meta.sfreq|round(1) if meta.sfreq else '—' }} Hz</div>
+      <div>Channels Analysed</div><div>{{ meta.preprocessing.channel_order|join(', ') if meta.preprocessing and meta.preprocessing.channel_order else 'O1, O2, Fz, F3, F4, C3, C4, T5, T6, P3, P4' }}</div>
+    </div>
+
+    {% if quality %}
+    <div class="avoid-break">
+      <h3>EEG Signal Quality Assessment</h3>
+      <div class="verdict-line {{ 'quality-good' if quality.score >= 80 else 'quality-warn' if quality.score >= 55 else 'quality-poor' }}">
+        {{ quality.score }}/100 — {{ quality.grade }}
+      </div>
+      <table>
+        <tr><th>Quality measure</th><th class="val">Measured value</th></tr>
+        <tr><td>Sampling frequency</td><td class="val">{{ quality.sampling_frequency_hz }} Hz</td></tr>
+        <tr><td>Recording / assessed duration</td><td class="val">{{ quality.duration_sec|round(1) }} / {{ quality.assessed_duration_sec|round(1) }} s</td></tr>
+        <tr><td>Required channels mapped</td><td class="val">{{ quality.valid_channels }} / {{ quality.required_channels|length }}</td></tr>
+        <tr><td>Processing permitted</td><td class="val">{{ 'Yes' if quality.analysis_allowed else 'No' }}</td></tr>
+      </table>
+      {% if quality.warning_details %}<div class="warning-box"><b>Quality warnings</b><ul>
+        {% for warning in quality.warning_details %}<li>{{ warning.message }}</li>{% endfor %}
+      </ul></div>{% else %}<p class="quality-good"><b>No configured quality warning was triggered.</b></p>{% endif %}
+      {% if quality.chart %}<img src="{{ quality.chart }}" alt="Channel quality chart">{% endif %}
+      <table>
+        <tr><th>Channel</th><th class="val">Score</th><th class="val">RMS µV</th><th class="val">Flatline %</th><th class="val">30–45 Hz ratio</th></tr>
+        {% for ch in quality.channels %}<tr><td>{{ ch.channel }} ({{ ch.source_channel }})</td><td class="val">{{ ch.score }}</td>
+          <td class="val">{{ ch.metrics.rms_uv }}</td><td class="val">{{ ch.metrics.flatline_percent }}</td>
+          <td class="val">{{ ch.metrics.high_frequency_ratio }}</td></tr>{% endfor %}
+      </table>
+    </div>
+    {% endif %}
+
+    {% if alz %}
+    <h3>Alzheimer's Screening</h3>
+    <div class="verdict-line {{ 'abn' if alz.is_abnormal else 'norm' }}">
+      {{ alz.overall_result }} — {{ alz.abnormality_percentage|round(1) }}% abnormal epochs
+    </div>
+    <table>
+      <tr><th>Metric</th><th class="val">Value</th></tr>
+      <tr><td>Total 10-second epochs</td><td class="val">{{ alz.total_epochs }}</td></tr>
+      <tr><td>Abnormal epochs</td><td class="val">{{ alz.abnormal_epochs }}</td></tr>
+      <tr><td>Control epochs</td><td class="val">{{ alz.normal_epochs }}</td></tr>
+      <tr><td>Abnormality percentage</td><td class="val">{{ alz.abnormality_percentage|round(1) }}%</td></tr>
+      <tr><td>Average control score</td><td class="val">{{ alz.normal_score|round(1) }}%</td></tr>
+      <tr><td>Average abnormal score</td><td class="val">{{ alz.abnormal_score|round(1) }}%</td></tr>
+    </table>
+    {% if alz.features %}
+    <h4>Extracted Biomarkers</h4>
+    <table>
+      <tr><th>Feature</th><th class="val">Value</th></tr>
+      {% for r in alz.features %}<tr><td>{{ r.label }}</td><td class="val">{{ r.value }}</td></tr>{% endfor %}
+    </table>
+    {% endif %}
+
+    {% if alz and alz.xai %}
+    <div class="avoid-break">
+      <h3>Explainable AI — Alzheimer's Classifier</h3>
+      {% if alz.xai.available %}
+      {% set x = alz.xai %}
+      <div class="kv">
+        <div>Estimator</div><div>{{ x.estimator }}</div>
+        <div>Explanation engine</div><div>{{ x.engine }}</div>
+        <div>Explained class / space</div><div>{{ x.explained_class }} / {{ x.output_space }}</div>
+        <div>Background</div><div>{{ x.background }}</div>
+        <div>Epochs explained</div><div>{{ x.n_explained_epochs }}</div>
+      </div>
+      <div class="img-grid">
+        <img src="{{ x.charts.importance }}" alt="SHAP importance">
+        <img src="{{ x.charts.waterfall }}" alt="SHAP waterfall">
+      </div>
+      <img src="{{ x.charts.summary }}" alt="SHAP epoch summary" style="margin-top:10px">
+      <table>
+        <tr><th>Feature</th><th class="val">Measured mean</th><th class="val">Mean SHAP</th><th>Direction</th></tr>
+        {% for row in x.feature_contributions[:12] %}<tr><td>{{ row.label }}</td><td class="val">{{ row.mean_feature_value }}</td>
+          <td class="val">{{ row.mean_shap }}</td><td>{{ row.direction }}</td></tr>{% endfor %}
+      </table>
+      {% else %}<div class="warning-box">{{ alz.xai.reason }}</div>{% endif %}
+    </div>
+    {% endif %}
+    {% endif %}
+
+    {% if dep %}
+    <h3>Depression Risk Indication</h3>
+    <table>
+      <tr><th>Metric</th><th class="val">Value</th></tr>
+      <tr><td>Alpha asymmetry (ln O2 − ln O1)</td><td class="val">{{ dep.alpha_asymmetry|round(4) }}</td></tr>
+      <tr><td>Risk level</td><td class="val">{{ dep.risk_level }}</td></tr>
+      <tr><td>Risk index</td><td class="val">{{ dep.risk_index|round(1) }}</td></tr>
+    </table>
+    <p style="font-size:.9rem">{{ dep.explanation }}</p>
+    <p style="font-size:.82rem;color:#5b6b82">Method: {{ dep.method }}</p>
+    {% endif %}
+
+    {% if advanced %}
+    <div class="page-break">
+      <h3>Advanced Brain-wave Analysis</h3>
+      <p class="small">{{ advanced.method }} · Analysis range {{ advanced.relative_power_denominator_hz[0] }}–{{ advanced.relative_power_denominator_hz[1] }} Hz.</p>
+      <table>
+        <tr><th>Band</th><th>Range</th><th class="val">Absolute power µV²</th><th class="val">Relative power</th></tr>
+        {% for band, limits in advanced.bands.items() %}<tr><td>{{ band|title }}</td><td>{{ limits[0] }}–{{ limits[1] }} Hz</td>
+          <td class="val">{{ advanced.global[band].absolute_power_uv2|round(5) }}</td>
+          <td class="val">{{ (advanced.global[band].relative_power * 100)|round(2) }}%</td></tr>{% endfor %}
+      </table>
+      <div class="img-grid">
+        <img src="{{ advanced.charts.psd }}" alt="Welch PSD">
+        <img src="{{ advanced.charts.regional_power }}" alt="Regional band power">
+      </div>
+      <img src="{{ advanced.charts.hemisphere }}" alt="Hemisphere comparison" style="margin-top:10px">
+      <h4>Measured Band-power Topographies</h4>
+      <div class="img-grid">
+        {% for band, image in advanced.charts.topomaps.items() %}{% if image %}
+          <div><p style="text-align:center;margin:4px"><b>{{ band|title }}</b></p><img src="{{ image }}" alt="{{ band }} topography"></div>
+        {% endif %}{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if waveform %}
+    <h3>EEG Signal — Before / After Existing Preprocessing</h3>
+    <img src="{{ comparison_waveform or waveform }}" alt="EEG waveform comparison">
+    {% endif %}
+
+    <div class="r-foot">
+      NeuroDetect · Confidential Patient EEG Analysis Report · Report #{{ a.id }}
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/vendor/html2pdf.bundle.min.js') }}"></script>
+<script>
+  (function () {
+    var el = document.getElementById("report");
+    var fname = "NeuroDetect_Report_{{ a.id }}.pdf";
+    document.getElementById("btnPrint").addEventListener("click", function () { window.print(); });
+    document.getElementById("btnPdf").addEventListener("click", function () {
+      if (typeof html2pdf === "undefined") {
+        alert("PDF library unavailable — using the browser's Print to PDF instead.");
+        window.print(); return;
+      }
+      html2pdf().set({
+        margin: 10,
+        filename: fname,
+        image: { type: "jpeg", quality: 0.96 },
+        html2canvas: { scale: 2, backgroundColor: "#ffffff", useCORS: true },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+      }).from(el).save();
+    });
+  })();
+</script>
+{% endblock %}

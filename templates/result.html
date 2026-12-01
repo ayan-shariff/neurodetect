@@ -1,0 +1,311 @@
+{% extends "base.html" %} {% block title %}Result – NeuroDetect{% endblock %} {%
+block content %}
+<div class="container section" style="padding-top: 34px">
+  <div class="eyebrow">Screening result</div>
+  <h2 style="margin-bottom: 4px">Analysis #{{ a.id }}</h2>
+  <p class="muted">
+    Patient: {% if patient %}<b>{{ patient.full_name }}</b>
+    <span class="mono">({{ patient.patient_code }})</span> {% else %}<b
+      >Unassigned</b
+    >
+    <span class="muted">(legacy record)</span>{% endif %} · File:
+    <b>{{ a.filename }}</b> · {{ a.created_at[:19].replace('T',' ') }} UTC
+  </p>
+  {% set alz = a.alz_result %} {% set dep = a.dep_result %} {% if not alz and
+  not dep %}
+  <div class="alert warning">
+    No diagnostic module has been run for this analysis yet.
+    <a
+      href="{{ url_for('patient_analysis', patient_id=patient.id) if patient else url_for('new_analysis') }}"
+      >Return to the workspace</a
+    >.
+  </div>
+  {% endif %}
+
+  <!-- Signal quality is displayed before model output by design. -->
+  {% if quality %}
+  <div class="card quality-card" style="margin-bottom:18px">
+    <div class="section-heading-row">
+      <div><div class="eyebrow">Acquisition transparency</div><h3>EEG Signal Quality</h3></div>
+      <div class="quality-score {{ 'good' if quality.score >= 80 else 'caution' if quality.score >= 55 else 'poor' }}">
+        <b>{{ quality.score }}</b><span>/100 · {{ quality.grade }}</span></div>
+    </div>
+    <div class="infobox">
+      <div class="pill">Sampling <b>{{ quality.sampling_frequency_hz }} Hz</b></div>
+      <div class="pill">Duration <b>{{ quality.duration_sec|round(1) }} s</b></div>
+      <div class="pill">Mapped <b>{{ quality.valid_channels }}/{{ quality.required_channels|length }}</b></div>
+      <div class="pill">Assessment <b>{{ quality.assessed_duration_sec|round(1) }} s</b></div>
+    </div>
+    {% if quality.warning_details %}
+    <ul class="warning-list">
+      {% for w in quality.warning_details %}<li class="warning-{{ w.severity }}">{{ w.message }}</li>{% endfor %}
+    </ul>
+    {% else %}<ul class="warning-list"><li class="warning-ok">No configured quality warning was triggered.</li></ul>{% endif %}
+    <div class="grid grid-2" style="margin-top:14px">
+      {% if quality.chart %}<div><img class="chart-img" src="{{ quality.chart }}" alt="Channel quality chart">
+        <a class="btn btn-ghost btn-small" download="NeuroDetect_quality_{{ a.id }}.png" href="{{ quality.chart }}">Download chart</a></div>{% endif %}
+      <div class="table-wrap"><table class="tbl compact-table"><thead><tr><th>Channel</th><th>Score</th><th>RMS µV</th><th>Flat</th><th>HF</th></tr></thead><tbody>
+        {% for ch in quality.channels %}<tr><td><b>{{ ch.channel }}</b></td><td>{{ ch.score }}</td>
+          <td class="val">{{ ch.metrics.rms_uv }}</td><td class="val">{{ ch.metrics.flatline_percent }}%</td>
+          <td class="val">{{ ch.metrics.high_frequency_ratio }}</td></tr>{% endfor %}
+      </tbody></table></div>
+    </div>
+    {% if quality.preprocessing_comparison %}
+    <div class="infobox" style="margin-top:12px">
+      <div class="pill">Original RMS <b>{{ quality.preprocessing_comparison.original.rms_uv }} µV</b></div>
+      <div class="pill">Preprocessed RMS <b>{{ quality.preprocessing_comparison.preprocessed.rms_uv }} µV</b></div>
+      <div class="pill">Original HF ratio <b>{{ quality.preprocessing_comparison.original.high_frequency_ratio }}</b></div>
+      <div class="pill">Preprocessed HF ratio <b>{{ quality.preprocessing_comparison.preprocessed.high_frequency_ratio }}</b></div>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <!-- Alzheimer -->
+  {% if alz %}
+  <div class="card" style="margin-bottom: 18px">
+    <h3>🧠 Alzheimer's Screening</h3>
+    <div class="result-hero">
+      <div>
+        <div
+          class="ring"
+          style="--pct:{{ alz.abnormality_percentage }};--col:{{ '#f472b6' if alz.is_abnormal else '#34d399' }}"
+        >
+          <div class="inner">
+            <div class="pct">{{ alz.abnormality_percentage|round(1) }}%</div>
+            <div class="lbl">Abnormal epochs</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="verdict {{ 'abn' if alz.is_abnormal else 'norm' }}">
+          {{ alz.overall_result }}
+        </div>
+        <p class="muted">
+          {{ alz.abnormal_epochs }} of {{ alz.total_epochs }} ten-second epochs
+          classified as abnormal.
+        </p>
+        <div class="prob-cards">
+          <div class="prob norm">
+            <div class="k">Control score (avg)</div>
+            <div class="v">{{ alz.normal_score|round(1) }}%</div>
+          </div>
+          <div class="prob abn">
+            <div class="k">Abnormal score (avg)</div>
+            <div class="v">{{ alz.abnormal_score|round(1) }}%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-grid" style="margin-top: 16px">
+      <div class="stat">
+        <div class="v">{{ alz.total_epochs }}</div>
+        <div class="k">Total epochs</div>
+      </div>
+      <div class="stat">
+        <div class="v">{{ alz.abnormal_epochs }}</div>
+        <div class="k">Abnormal</div>
+      </div>
+      <div class="stat">
+        <div class="v">{{ alz.normal_epochs }}</div>
+        <div class="k">Control</div>
+      </div>
+      <div class="stat">
+        <div class="v">{{ alz.abnormality_percentage|round(1) }}%</div>
+        <div class="k">Abnormality %</div>
+      </div>
+      <div class="stat">
+        <div class="v">{{ 'Abnormal' if alz.is_abnormal else 'Control' }}</div>
+        <div class="k">Overall</div>
+      </div>
+    </div>
+
+    {% if alz.features %}
+    <div class="table-wrap" style="margin-top: 16px">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Biomarker (feature)</th>
+            <th style="text-align: right">Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in alz.features %}
+          <tr>
+            <td>{{ r.label }}</td>
+            <td class="val">{{ r.value }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <!-- Depression -->
+  {% if dep %}
+  <div class="card" style="margin-bottom: 18px">
+    <h3>💧 Depression Risk Indication</h3>
+    <div class="detail-grid" style="grid-template-columns: repeat(3, 1fr)">
+      <div class="stat">
+        <div class="v">{{ dep.alpha_asymmetry|round(4) }}</div>
+        <div class="k">Alpha asymmetry</div>
+      </div>
+      <div class="stat">
+        <div class="v">{{ dep.risk_level }}</div>
+        <div class="k">Risk level</div>
+      </div>
+      <div class="stat">
+        <div class="v">{{ dep.risk_index|round(1) }}</div>
+        <div class="k">Risk index</div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top: 12px">{{ dep.explanation }}</p>
+    <p class="muted" style="font-size: 0.82rem">Method: {{ dep.method }}</p>
+  </div>
+  {% endif %}
+
+  <!-- Faithful explanation only for the trained Alzheimer's model. -->
+  {% if alz and alz.xai %}
+  <div class="card" style="margin-bottom:18px">
+    <div class="eyebrow">Explainable AI</div>
+    <h3>Alzheimer's Model Explanation</h3>
+    {% if alz.xai.available %}
+    {% set x = alz.xai %}
+    <div class="infobox">
+      <div class="pill">Estimator <b>{{ x.estimator.split('.')[-1] }}</b></div>
+      <div class="pill">Engine <b>{{ x.engine }}</b></div>
+      <div class="pill">Explained epochs <b>{{ x.n_explained_epochs }}</b></div>
+      <div class="pill">Selected features <b>{{ x.selected_feature_count }}</b></div>
+    </div>
+    <div class="grid grid-3 xai-charts">
+      {% for key, label in [('importance','Feature importance'),('waterfall','Recording waterfall'),('summary','Epoch summary')] %}
+      <div><img class="chart-img" src="{{ x.charts[key] }}" alt="SHAP {{ label }}">
+        <a class="btn btn-ghost btn-small" download="NeuroDetect_XAI_{{ key }}_{{ a.id }}.png" href="{{ x.charts[key] }}">Download {{ label }}</a></div>
+      {% endfor %}
+    </div>
+    <div class="grid grid-2" style="margin-top:16px">
+      <div class="table-wrap"><table class="tbl compact-table"><thead><tr><th>Feature</th><th>Value</th><th>Mean SHAP</th><th>Direction</th></tr></thead><tbody>
+        {% for row in x.feature_contributions[:12] %}<tr><td><b>{{ row.label }}</b></td>
+          <td class="val">{{ row.mean_feature_value }}</td>
+          <td class="val {{ 'contrib-pos' if row.mean_shap > 0 else 'contrib-neg' }}">{{ row.mean_shap }}</td>
+          <td>{{ row.direction }}</td></tr>{% endfor %}
+      </tbody></table></div>
+      <div>
+        <label for="xaiEpochSelect"><b>Individual epoch explanation</b></label>
+        <select class="input" id="xaiEpochSelect" style="margin:8px 0 10px">
+          {% for ep in x.epoch_explanations %}<option value="{{ loop.index0 }}">Epoch {{ ep.epoch }} · output {{ ep.output_log_odds }}</option>{% endfor %}
+        </select>
+        <div class="table-wrap"><table class="tbl compact-table"><thead><tr><th>Feature</th><th>Contribution</th></tr></thead>
+          <tbody id="xaiEpochBody"></tbody></table></div>
+      </div>
+    </div>
+    {% else %}
+      <div class="alert warning">{{ alz.xai.reason }}</div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <!-- Model-independent extended brain-wave analysis. -->
+  {% if advanced %}
+  <div class="card" style="margin-bottom:18px">
+    <div class="eyebrow">Measured EEG views</div>
+    <h3>Advanced Brain-wave Analysis</h3>
+    <p class="muted">{{ advanced.method }}</p>
+    <div id="resultAdvancedExplorer"></div>
+    {% if advanced.charts %}
+    <div class="grid grid-2" style="margin-top:16px">
+      {% for key, label in [('psd','Welch PSD'),('regional_power','Regional band power'),('hemisphere','Hemisphere comparison')] %}
+      <div><h4>{{ label }}</h4><img class="chart-img" src="{{ advanced.charts[key] }}" alt="{{ label }}">
+        <a class="btn btn-ghost btn-small" download="NeuroDetect_{{ key }}_{{ a.id }}.png" href="{{ advanced.charts[key] }}">Download PNG</a></div>
+      {% endfor %}
+    </div>
+    <details class="visual-details" style="margin-top:14px"><summary>Static downloadable band-power topographies</summary>
+      <div class="grid grid-3" style="margin-top:12px">
+      {% for band, image in advanced.charts.topomaps.items() %}{% if image %}<div>
+        <h4>{{ band|title }}</h4><img class="chart-img" src="{{ image }}" alt="{{ band }} topography">
+        <a class="btn btn-ghost btn-small" download="NeuroDetect_topomap_{{ band }}_{{ a.id }}.png" href="{{ image }}">Download PNG</a>
+      </div>{% endif %}{% endfor %}
+      </div>
+    </details>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <!-- Signal -->
+  {% if waveform %}
+  <div class="card" style="margin-bottom: 18px">
+    <h3>EEG Signal — Original and Preprocessed</h3>
+    {% if signal_preview %}<div id="resultSignalViewer"></div>{% endif %}
+    {% if comparison_waveform %}<img class="chart-img" style="margin-top:14px" src="{{ comparison_waveform }}" alt="Before and after EEG waveform" />
+      <a class="btn btn-ghost btn-small" download="NeuroDetect_signal_{{ a.id }}.png" href="{{ comparison_waveform }}">Download comparison</a>{% else %}
+      <img class="chart-img" src="{{ waveform }}" alt="EEG waveform" />{% endif %}
+  </div>
+  {% endif %}
+
+  {% if a.features %}
+  <div class="card" style="margin-bottom:18px">
+    <h3>Analysis Configuration &amp; Data Export</h3>
+    <div class="infobox">
+      <div class="pill">Model input <b>32 fixed features</b></div>
+      <div class="pill">Epoch length <b>10 seconds</b></div>
+      <div class="pill">Clean epochs <b>{{ a.features.n_epochs }}</b></div>
+      <div class="pill">Band-pass <b>0.5–45 Hz</b></div>
+    </div>
+    <p class="muted">The CSV preserves the exact fixed model-feature order and includes the separate alpha-asymmetry value.</p>
+    <a class="btn btn-primary" href="{{ url_for('export_features_csv', analysis_id=a.id) }}">Download Per-epoch Feature CSV</a>
+  </div>
+  {% endif %}
+
+  <div
+    class="cta"
+    style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px"
+  >
+    <a class="btn btn-primary" href="{{ url_for('report', analysis_id=a.id) }}"
+      >Open PDF Report</a
+    >
+    {% if patient %}
+    <a
+      class="btn btn-ghost"
+      href="{{ url_for('patient_analysis', patient_id=patient.id) }}"
+      >New Analysis</a
+    >
+    <a
+      class="btn btn-ghost"
+      href="{{ url_for('patient_detail', patient_id=patient.id) }}"
+      >Patient Profile</a
+    >
+    {% else %}
+    <a class="btn btn-ghost" href="{{ url_for('new_analysis') }}"
+      >New Analysis</a
+    >
+    {% endif %}
+    <a class="btn btn-ghost" href="{{ url_for('metrics') }}">Model Metrics</a>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/eeg-viewer.js') }}"></script>
+<script src="{{ url_for('static', filename='js/advanced-analysis.js') }}"></script>
+<script>
+(function () {
+  {% if signal_preview %}window.NeuroEEGViewer.mount("resultSignalViewer", {{ signal_preview|tojson }});{% endif %}
+  {% if advanced %}window.NeuroAdvanced.mount("resultAdvancedExplorer", {{ advanced|tojson }});{% endif %}
+  {% if a.alz_result and a.alz_result.xai and a.alz_result.xai.available %}
+  var epochs = {{ a.alz_result.xai.epoch_explanations|tojson }};
+  var select = document.getElementById("xaiEpochSelect"), body = document.getElementById("xaiEpochBody");
+  function renderEpoch() {
+    var ep = epochs[Number(select.value) || 0]; body.innerHTML = "";
+    (ep.contributions || []).forEach(function (row) {
+      var tr = document.createElement("tr"), td1 = document.createElement("td"), td2 = document.createElement("td");
+      td1.textContent = row.label; td2.textContent = row.shap; td2.className = "val " + (row.shap >= 0 ? "contrib-pos" : "contrib-neg");
+      tr.appendChild(td1); tr.appendChild(td2); body.appendChild(tr);
+    });
+  }
+  select.addEventListener("change", renderEpoch); renderEpoch();
+  {% endif %}
+})();
+</script>
+{% endblock %}

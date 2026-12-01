@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Register – NeuroDetect{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="auth-wrap">
+    <div class="card">
+      <div class="eyebrow">Get started</div>
+      <h2 style="margin-top:0">Create Doctor Account</h2>
+      <p class="muted" style="margin-top:-6px">Register to manage your patients and run EEG screening analyses.</p>
+      <form method="post" action="{{ url_for('register') }}" id="regForm">
+        <div class="form-row">
+          <label for="full_name">Doctor Name</label>
+          <input class="input" type="text" id="full_name" name="full_name"
+                 value="{{ form.full_name or '' }}" required autofocus>
+        </div>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input class="input" type="email" id="email" name="email"
+                 value="{{ form.email or '' }}" required>
+        </div>
+        <div class="form-row">
+          <label for="hospital">Hospital / Clinic</label>
+          <input class="input" type="text" id="hospital" name="hospital"
+                 value="{{ form.hospital or '' }}">
+        </div>
+        <div class="form-row">
+          <label for="phone">Phone</label>
+          <input class="input" type="text" id="phone" name="phone"
+                 value="{{ form.phone or '' }}">
+        </div>
+        <div class="form-row">
+          <label for="password">Password</label>
+          <input class="input" type="password" id="password" name="password"
+                 minlength="6" required>
+        </div>
+        <div class="form-row">
+          <label for="confirm_password">Confirm Password</label>
+          <input class="input" type="password" id="confirm_password" name="confirm_password"
+                 minlength="6" required>
+        </div>
+        <div class="state err hidden" id="pwError">Passwords do not match.</div>
+        <button class="btn btn-primary btn-block btn-lg" type="submit">Create Account</button>
+      </form>
+      <p class="muted center" style="margin-bottom:0;margin-top:16px">
+        Already have an account? <a href="{{ url_for('login') }}">Login</a>.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.getElementById('regForm').addEventListener('submit', function(e){
+    var p = document.getElementById('password').value;
+    var c = document.getElementById('confirm_password').value;
+    var err = document.getElementById('pwError');
+    if (p !== c){ e.preventDefault(); err.classList.remove('hidden'); }
+    else { err.classList.add('hidden'); }
+  });
+</script>
+{% endblock %}

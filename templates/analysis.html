@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+{% block title %}Analysis Workspace – NeuroDetect{% endblock %}
+{% block content %}
+<div class="container section" style="padding-top:34px" id="analysisWorkspace" data-patient-id="{{ patient.id }}">
+  <div class="eyebrow">Analysis workspace</div>
+  <h2 style="margin-bottom:4px">EEG Screening Workflow</h2>
+  <p class="muted">Upload a resting-state EEG recording and run the full screening pipeline, step by step.</p>
+
+  <div class="infobox" style="margin-bottom:16px">
+    <div class="pill"><b>Patient</b> — {{ patient.full_name }}</div>
+    <div class="pill mono">{{ patient.patient_code }}</div>
+    {% if patient.age is not none %}<div class="pill">Age {{ patient.age }}</div>{% endif %}
+    {% if patient.gender %}<div class="pill">{{ patient.gender }}</div>{% endif %}
+    <a class="pill" href="{{ url_for('patient_detail', patient_id=patient.id) }}">View profile →</a>
+  </div>
+
+  {% if not model_ready %}
+  <div class="alert warning">The Alzheimer's classifier is not trained yet. Run
+     <span class="mono">python models/train_model.py</span> to enable it. Feature extraction and
+     depression-risk analysis remain available.</div>
+  {% endif %}
+
+  <!-- STEPPER -->
+  <div class="stepper" id="stepper">
+    <div class="step active" data-step="1"><span class="n">1</span><span>Upload EEG</span></div>
+    <div class="step" data-step="2"><span class="n">2</span><span>Visualize Signal</span></div>
+    <div class="step" data-step="3"><span class="n">3</span><span>Extract Features</span></div>
+    <div class="step" data-step="4"><span class="n">4</span><span>Diagnostic Module</span></div>
+    <div class="step" data-step="5"><span class="n">5</span><span>Result</span></div>
+  </div>
+
+  <!-- STEP 1 : UPLOAD -->
+  <div class="card" id="card-upload" style="margin-bottom:18px">
+    <h3>1 · Upload EEG Recording</h3>
+    <p class="muted" style="margin-top:-6px">Accepted formats: EDF, BDF, SET, FIF, GDF, VHDR (max 200 MB).
+       The recording must contain NeuroDetect's 11-channel 10–20 montage
+       (<b>O1, O2, Fz, F3, F4, C3, C4, T5, T6, P3, P4</b>).</p>
+
+    <div class="dropzone" id="dropzone">
+      <div class="ic">📤</div>
+      <div class="big">Drag &amp; drop your EEG file here</div>
+      <div class="muted">or click to browse</div>
+      <input type="file" id="fileInput" accept=".edf,.bdf,.set,.fif,.gdf,.vhdr" hidden>
+    </div>
+
+    <div class="filemeta hidden" id="fileMeta"></div>
+    <div class="state loading hidden" id="uploadLoading"><span class="spinner"></span> Uploading and validating…</div>
+    <div class="state err hidden" id="uploadError"></div>
+
+    <div style="margin-top:16px">
+      <button class="btn btn-primary" id="btnUpload" disabled>Upload &amp; Validate</button>
+    </div>
+  </div>
+
+  <!-- QUALITY GATE: populated from measured server-side checks -->
+  <div class="card hidden quality-card" id="qualityCard" style="margin-bottom:18px">
+    <div class="section-heading-row">
+      <div><div class="eyebrow">Pre-analysis validation</div><h3>EEG Signal Quality Assessment</h3></div>
+      <div class="quality-score" id="qualityScore"><b>—</b><span>/100</span></div>
+    </div>
+    <div class="infobox" id="qualityFacts"></div>
+    <div id="qualityStatus" class="state" style="margin-top:14px"></div>
+    <ul class="warning-list" id="qualityWarnings"></ul>
+    <div class="grid grid-2" style="margin-top:16px">
+      <div><img id="qualityChart" class="chart-img" alt="Channel-wise quality chart"></div>
+      <div class="table-wrap">
+        <table class="tbl compact-table"><thead><tr><th>Channel</th><th>Score</th><th>RMS µV</th><th>Flat</th><th>HF ratio</th></tr></thead>
+          <tbody id="qualityChannelBody"></tbody></table>
+      </div>
+    </div>
+    <details class="method-details"><summary>Quality methodology</summary>
+      <div id="qualityMethod"></div>
+    </details>
+    <label class="quality-ack hidden" id="qualityAckWrap">
+      <input type="checkbox" id="qualityAck"> I reviewed the quality warnings and understand they may affect the analysis results.
+    </label>
+  </div>
+
+  <!-- STEP 2 : VISUALIZE -->
+  <div class="card hidden" id="card-visual" style="margin-bottom:18px">
+    <h3>2 · EEG Signal Visualization</h3>
+    <p class="muted" style="margin-top:-6px">Review mapped channels, compare original and preprocessed
+      signals, select a time window, zoom, and drag to navigate the recording.</p>
+    <div id="interactiveViewer"></div>
+    <details class="visual-details" style="margin-top:14px"><summary>Static before / after preprocessing views</summary>
+      <div class="grid grid-2" style="margin-top:12px">
+        <img id="rawWaveImg" class="chart-img" alt="Original EEG waveform">
+        <img id="waveImg" class="chart-img" alt="Preprocessed EEG waveform">
+      </div>
+      <img id="comparisonWaveImg" class="chart-img" style="margin-top:12px" alt="Before and after preprocessing comparison">
+    </details>
+    <div class="infobox" style="margin-top:16px">
+      <div class="pill"><b>Frontal</b> — Fz, F3, F4</div>
+      <div class="pill"><b>Central</b> — C3, C4</div>
+      <div class="pill"><b>Temporal</b> — T5, T6</div>
+      <div class="pill"><b>Parietal</b> — P3, P4</div>
+      <div class="pill"><b>Occipital</b> — O1, O2</div>
+      <div class="pill">Alpha band <b>8–12 Hz</b></div>
+    </div>
+    <div style="margin-top:16px">
+      <button class="btn btn-primary" id="btnToFeatures">Continue to Feature Extraction</button>
+    </div>
+  </div>
+
+  <!-- STEP 3 : FEATURES -->
+  <div class="card hidden" id="card-features" style="margin-bottom:18px">
+    <h3>3 · EEG Biomarker Extraction</h3>
+    <p class="muted" style="margin-top:-6px">Computes regional band powers, theta/alpha slowing ratios,
+       alpha-band coherence and occipital alpha asymmetry with SciPy. Recording is split into 10-second epochs.</p>
+    <div class="state loading hidden" id="featLoading"><span class="spinner"></span> Extracting features…</div>
+    <div class="state err hidden" id="featError"></div>
+
+    <div id="featResult" class="hidden">
+      <div class="infobox" style="margin-bottom:14px">
+        <div class="pill">Epochs analysed: <b id="nEpochs">–</b></div>
+        <div class="pill">Averaged over full recording</div>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>Biomarker</th><th>Description</th><th style="text-align:right">Value</th></tr></thead>
+          <tbody id="featBody"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:12px">
+        <a class="btn btn-ghost" id="btnFeatureCsv" href="#">Export Exact Per-epoch Features (CSV)</a>
+      </div>
+    </div>
+
+    <div style="margin-top:16px">
+      <button class="btn btn-primary" id="btnExtract">Extract Features</button>
+    </div>
+
+    <div class="hidden advanced-panel" id="advancedPanel">
+      <div class="section-divider"></div>
+      <div class="eyebrow">Advanced brain-wave analysis</div>
+      <h3>Measured Spectral &amp; Spatial Explorer</h3>
+      <div id="advancedExplorer"></div>
+    </div>
+  </div>
+
+  <!-- STEP 4 : MODULE -->
+  <div class="card hidden" id="card-module" style="margin-bottom:18px">
+    <h3>4 · Diagnostic Module</h3>
+    <p class="muted" style="margin-top:-6px">Choose a screening module. You can run both on the same recording.</p>
+    <div class="grid grid-2">
+      <div class="card" style="background:#0d1830">
+        <h4 style="margin-top:0">🧠 Alzheimer's Screening</h4>
+        <p class="muted" style="font-size:.92rem">Explainable classifier (chosen by subject-grouped
+           cross-validation) over 10-second epochs, using regional band-power, theta/alpha slowing and
+           alpha-coherence features. Reports an abnormal-epoch percentage.</p>
+        <button class="btn btn-primary" id="btnAlz" {{ 'disabled' if not model_ready }}>
+          Run Alzheimer's Analysis</button>
+        {% if not model_ready %}<div class="muted" style="font-size:.82rem;margin-top:8px">Model not trained.</div>{% endif %}
+      </div>
+      <div class="card" style="background:#0d1830">
+        <h4 style="margin-top:0">💧 Depression Risk</h4>
+        <p class="muted" style="font-size:.92rem">Indicates depression-related risk from the occipital
+           alpha-asymmetry biomarker using a threshold-based assessment.</p>
+        <button class="btn btn-pink" id="btnDep">Run Depression Analysis</button>
+      </div>
+    </div>
+    <div class="state loading hidden" id="moduleLoading"><span class="spinner"></span> Running analysis…</div>
+    <div class="state err hidden" id="moduleError"></div>
+  </div>
+
+  <!-- STEP 5 : RESULT -->
+  <div class="card hidden" id="card-result" style="margin-bottom:18px">
+    <h3>5 · Screening Result</h3>
+
+    <!-- Alzheimer result -->
+    <div id="alzBlock" class="hidden">
+      <div class="result-hero" style="margin:6px 0 8px">
+        <div>
+          <div class="ring" id="alzRing"><div class="inner">
+            <div class="pct" id="alzPct">0%</div><div class="lbl">Abnormal epochs</div>
+          </div></div>
+        </div>
+        <div>
+          <div class="badge" id="alzBadge">Alzheimer's screening</div>
+          <div class="verdict" id="alzVerdict" style="margin:8px 0">–</div>
+          <p class="muted" id="alzSummary" style="margin:0"></p>
+          <div class="prob-cards">
+            <div class="prob norm"><div class="k">Control score (avg)</div><div class="v" id="alzNorm">–</div></div>
+            <div class="prob abn"><div class="k">Abnormal score (avg)</div><div class="v" id="alzAbn">–</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="detail-grid" style="margin-top:12px">
+        <div class="stat"><div class="v" id="alzTotal">–</div><div class="k">Total epochs</div></div>
+        <div class="stat"><div class="v" id="alzAbnN">–</div><div class="k">Abnormal</div></div>
+        <div class="stat"><div class="v" id="alzNormN">–</div><div class="k">Control</div></div>
+        <div class="stat"><div class="v" id="alzPct2">–</div><div class="k">Abnormality %</div></div>
+        <div class="stat"><div class="v" id="alzResult2">–</div><div class="k">Overall</div></div>
+      </div>
+    </div>
+
+    <!-- Depression result -->
+    <div id="depBlock" class="hidden" style="margin-top:18px">
+      <div class="badge warn" style="margin-bottom:8px">Depression risk indication</div>
+      <div class="detail-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="stat"><div class="v" id="depAsym">–</div><div class="k">Alpha asymmetry</div></div>
+        <div class="stat"><div class="v" id="depLevel">–</div><div class="k">Risk level</div></div>
+        <div class="stat"><div class="v" id="depIndex">–</div><div class="k">Risk index</div></div>
+      </div>
+      <p class="muted" id="depExplain" style="margin-top:12px"></p>
+    </div>
+
+    <div id="xaiBlock" class="hidden xai-panel" style="margin-top:20px">
+      <div class="section-divider"></div>
+      <div class="eyebrow">Explainable AI</div>
+      <h3>Why the Alzheimer's model produced this calculation</h3>
+      <div class="infobox"><div class="pill">Engine: <b id="xaiEngine">—</b></div>
+        <div class="pill">Output space: <b>log-odds</b></div><div class="pill">Explained class: <b>Abnormal</b></div></div>
+      <div class="grid grid-3 xai-charts" style="margin-top:14px">
+        <img id="xaiImportance" class="chart-img" alt="SHAP feature importance">
+        <img id="xaiWaterfall" class="chart-img" alt="SHAP waterfall">
+        <img id="xaiSummary" class="chart-img" alt="SHAP summary">
+      </div>
+      <div class="table-wrap" style="margin-top:14px"><table class="tbl compact-table">
+        <thead><tr><th>Feature</th><th>Measured mean</th><th>Mean SHAP</th><th>Direction</th></tr></thead>
+        <tbody id="xaiBody"></tbody></table></div>
+    </div>
+
+    <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
+      <a class="btn btn-primary" id="btnFullResult" href="#">View Full Result Page</a>
+      <a class="btn btn-ghost" href="{{ url_for('metrics') }}">View Model Metrics</a>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/eeg-viewer.js') }}"></script>
+<script src="{{ url_for('static', filename='js/advanced-analysis.js') }}"></script>
+<script src="{{ url_for('static', filename='js/analysis.js') }}"></script>
+{% endblock %}

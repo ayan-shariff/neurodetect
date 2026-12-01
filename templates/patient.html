@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{{ patient.full_name }} – NeuroDetect{% endblock %}
+{% block content %}
+<div class="container section" style="padding-top:34px">
+
+  <div class="eyebrow">Patient profile</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+    <h2 style="margin-bottom:4px">{{ patient.full_name }}
+      <span class="mono muted" style="font-size:1rem">({{ patient.patient_code }})</span></h2>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btn-primary" href="{{ url_for('patient_analysis', patient_id=patient.id) }}">+ New EEG Analysis</a>
+      <a class="btn btn-ghost" href="{{ url_for('patient_edit', patient_id=patient.id) }}">Edit</a>
+      <a class="btn btn-ghost" href="{{ url_for('patients') }}">Back</a>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h3 style="margin-top:0">Details</h3>
+    <div class="detail-grid">
+      <div class="stat"><div class="v">{{ patient.age if patient.age is not none else '—' }}</div><div class="k">Age</div></div>
+      <div class="stat"><div class="v">{{ patient.gender or '—' }}</div><div class="k">Gender</div></div>
+      <div class="stat"><div class="v">{{ analyses|length }}</div><div class="k">Analyses</div></div>
+      <div class="stat"><div class="v" style="font-size:1rem">{{ patient.created_at[:10] }}</div><div class="k">Added</div></div>
+    </div>
+    <div class="infobox" style="margin-top:14px">
+      <div class="pill"><b>Contact</b> — {{ patient.contact or '—' }}</div>
+    </div>
+    {% if patient.notes %}
+    <p class="muted" style="margin-top:12px"><b>Notes:</b> {{ patient.notes }}</p>
+    {% endif %}
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <h3 style="margin:0">Analysis History</h3>
+      {% if analyses %}
+      <a class="btn btn-ghost" href="{{ url_for('patient_history', patient_id=patient.id) }}">Full history</a>
+      {% endif %}
+    </div>
+
+    {% if analyses %}
+    <div class="table-wrap" style="margin-top:14px">
+      <table class="tbl">
+        <thead><tr><th>#</th><th>Date</th><th>EEG File</th><th>Alzheimer's</th><th>Depression</th>
+                   <th style="text-align:right">Action</th></tr></thead>
+        <tbody>
+          {% for a in analyses %}
+          <tr>
+            <td class="mono">#{{ a.id }}</td>
+            <td>{{ a.created_at[:19].replace('T',' ') }}</td>
+            <td>{{ a.filename }}</td>
+            <td>{% if a.alz_result %}{{ a.alz_result.overall_result }}
+                   ({{ a.alz_result.abnormality_percentage|round(1) }}%){% else %}—{% endif %}</td>
+            <td>{% if a.dep_result %}{{ a.dep_result.risk_level }}{% else %}—{% endif %}</td>
+            <td style="text-align:right">
+              <a class="btn btn-ghost" href="{{ url_for('results', analysis_id=a.id) }}">View</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="muted" style="margin-top:14px">No analyses yet for this patient.
+       <a href="{{ url_for('patient_analysis', patient_id=patient.id) }}">Start the first EEG analysis</a>.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

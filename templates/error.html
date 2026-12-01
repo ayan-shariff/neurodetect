@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }} – NeuroDetect{% endblock %}
+{% block content %}
+<div class="container section" style="text-align:center;padding-top:70px">
+  <div class="eyebrow">Error {{ code }}</div>
+  <h1 style="font-size:3rem;margin-bottom:8px">{{ code }}</h1>
+  <p class="lead">{{ message }}</p>
+  <div class="cta" style="justify-content:center;margin-top:18px">
+    <a class="btn btn-primary btn-lg" href="{{ url_for('index') }}">Back to Home</a>
+    <a class="btn btn-ghost btn-lg" href="{{ url_for('analysis') }}">Analysis Workspace</a>
+  </div>
+</div>
+{% endblock %}

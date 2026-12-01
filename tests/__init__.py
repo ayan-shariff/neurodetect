@@ -1,0 +1,1 @@
+"""NeuroDetect automated checks."""

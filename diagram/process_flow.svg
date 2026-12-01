@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1200" viewBox="0 0 1300 1200">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L6,3 L0,6 z" fill="#94a3b8"/></marker><marker id="ahb" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L6,3 L0,6 z" fill="#4338ca"/></marker></defs>
+<rect x="0" y="0" width="1300" height="1200" rx="0" fill="#f8fafc" stroke="#f8fafc" stroke-width="0"/>
+<text x="40" y="42" font-size="25" font-weight="800" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">NeuroDetect — Process Flow &amp; Design Methodology</text>
+<text x="40" y="64" font-size="12.5" font-weight="400" fill="#64748b" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">A · End-to-end system process      B · Development methodology (iterative SDLC)</text>
+<rect x="40" y="96" width="1220" height="726" rx="12" fill="#fbfcfe" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="60" y="110" width="9" height="9" rx="2" fill="#334155"/>
+<text x="78" y="119" font-size="13.5" font-weight="700" fill="#334155" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">A  ·  SYSTEM PROCESS FLOW  —  end-to-end screening workflow</text>
+<text x="68" y="156" font-size="10.5" font-weight="700" fill="#2563eb" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">ENTRY &amp; AUTHENTICATION</text>
+<rect x="68.0" y="166" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="94.0" cy="192" r="11" fill="#2563eb"/>
+<text x="94.0" y="196" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">1</text>
+<text x="114.0" y="197" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Application entry</text>
+<text x="88.0" y="223" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Doctor opens NeuroDetect</text>
+<rect x="367.5" y="166" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="393.5" cy="192" r="11" fill="#2563eb"/>
+<text x="393.5" y="196" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">2</text>
+<text x="413.5" y="197" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Registration</text>
+<text x="387.5" y="223" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Name · email · hospital · phone</text>
+<text x="387.5" y="240" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Password hashed (PBKDF2-SHA256)</text>
+<rect x="667.0" y="166" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="693.0" cy="192" r="11" fill="#2563eb"/>
+<text x="693.0" y="196" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">3</text>
+<text x="713.0" y="197" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Login</text>
+<text x="687.0" y="223" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Credentials checked against the DB</text>
+<text x="687.0" y="240" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Signed session: user_id, role</text>
+<rect x="966.5" y="166" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="992.5" cy="192" r="11" fill="#2563eb"/>
+<text x="992.5" y="196" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">4</text>
+<text x="1012.5" y="197" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Dashboard</text>
+<text x="986.5" y="223" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Doctor-scoped landing page</text>
+<line x1="339.5" y1="211.0" x2="361.5" y2="211.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="639.0" y1="211.0" x2="661.0" y2="211.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="938.5" y1="211.0" x2="960.5" y2="211.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="68" y="288" font-size="10.5" font-weight="700" fill="#0891b2" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">PATIENT &amp; INGESTION</text>
+<rect x="966.5" y="298" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="992.5" cy="324" r="11" fill="#0891b2"/>
+<text x="992.5" y="328" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">5</text>
+<text x="1012.5" y="329" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Patient management</text>
+<text x="986.5" y="355" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Add or edit patient details</text>
+<text x="986.5" y="372" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Auto patient code: P001, P002 …</text>
+<rect x="667.0" y="298" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="693.0" cy="324" r="11" fill="#0891b2"/>
+<text x="693.0" y="328" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">6</text>
+<text x="713.0" y="329" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Ownership check  ◇</text>
+<text x="687.0" y="355" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Patient must belong to this doctor</text>
+<text x="687.0" y="372" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Otherwise → HTTP 404</text>
+<rect x="367.5" y="298" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="393.5" cy="324" r="11" fill="#0891b2"/>
+<text x="393.5" y="328" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">7</text>
+<text x="413.5" y="329" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">EEG upload</text>
+<text x="387.5" y="355" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">EDF · BDF · SET · FIF · GDF · VHDR</text>
+<text x="387.5" y="372" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Posted together with the patient_id</text>
+<rect x="68.0" y="298" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="94.0" cy="324" r="11" fill="#0891b2"/>
+<text x="94.0" y="328" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">8</text>
+<text x="114.0" y="329" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Input validation  ◇</text>
+<text x="88.0" y="355" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Format, size and patient_id checked</text>
+<text x="88.0" y="372" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Invalid → 400, user retries</text>
+<line x1="361.5" y1="343.0" x2="339.5" y2="343.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="661.0" y1="343.0" x2="639.0" y2="343.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="960.5" y1="343.0" x2="938.5" y2="343.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="68" y="420" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">SIGNAL PROCESSING</text>
+<rect x="68.0" y="430" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="94.0" cy="456" r="11" fill="#0d9488"/>
+<text x="94.0" y="460" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">9</text>
+<text x="114.0" y="461" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Signal loading</text>
+<text x="88.0" y="487" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">MNE-Python reads the raw EEG recording</text>
+<rect x="367.5" y="430" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="393.5" cy="456" r="11" fill="#0d9488"/>
+<text x="393.5" y="460" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">10</text>
+<text x="413.5" y="461" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Preprocessing</text>
+<text x="387.5" y="487" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">11-channel 10–20 montage</text>
+<text x="387.5" y="504" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">0.5–45 Hz band-pass filter</text>
+<rect x="667.0" y="430" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="693.0" cy="456" r="11" fill="#0d9488"/>
+<text x="693.0" y="460" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">11</text>
+<text x="713.0" y="461" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Epoching</text>
+<text x="687.0" y="487" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">10-second segments</text>
+<rect x="966.5" y="430" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="992.5" cy="456" r="11" fill="#0d9488"/>
+<text x="992.5" y="460" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">12</text>
+<text x="1012.5" y="461" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Feature extraction</text>
+<text x="986.5" y="487" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Artifact rejection, then 32 features</text>
+<text x="986.5" y="504" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">computed per epoch</text>
+<line x1="339.5" y1="475.0" x2="361.5" y2="475.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="639.0" y1="475.0" x2="661.0" y2="475.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="938.5" y1="475.0" x2="960.5" y2="475.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="68" y="552" font-size="10.5" font-weight="700" fill="#6d28d9" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">MODELLING</text>
+<rect x="966.5" y="562" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="992.5" cy="588" r="11" fill="#6d28d9"/>
+<text x="992.5" y="592" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">13</text>
+<text x="1012.5" y="593" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Feature scaling</text>
+<text x="986.5" y="619" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">StandardScaler (fitted artifact)</text>
+<rect x="667.0" y="562" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="693.0" cy="588" r="11" fill="#6d28d9"/>
+<text x="693.0" y="592" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">14</text>
+<text x="713.0" y="593" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Feature selection</text>
+<text x="687.0" y="619" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">SelectKBest, k = 16</text>
+<rect x="367.5" y="562" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="393.5" cy="588" r="11" fill="#6d28d9"/>
+<text x="393.5" y="592" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">15</text>
+<text x="413.5" y="593" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Alzheimer's screening</text>
+<text x="387.5" y="619" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Logistic Regression (C = 0.3)</text>
+<text x="387.5" y="636" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Per-epoch → abnormality percentage</text>
+<rect x="68.0" y="562" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="94.0" cy="588" r="11" fill="#6d28d9"/>
+<text x="94.0" y="592" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">16</text>
+<text x="114.0" y="593" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Depression indication</text>
+<text x="88.0" y="619" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Alpha asymmetry  ln O2 − ln O1</text>
+<text x="88.0" y="636" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Threshold heuristic — not ML</text>
+<line x1="361.5" y1="607.0" x2="339.5" y2="607.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="661.0" y1="607.0" x2="639.0" y2="607.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="960.5" y1="607.0" x2="938.5" y2="607.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="68" y="684" font-size="10.5" font-weight="700" fill="#b45309" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">OUTPUT &amp; PERSISTENCE</text>
+<rect x="68.0" y="694" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="94.0" cy="720" r="11" fill="#b45309"/>
+<text x="94.0" y="724" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">17</text>
+<text x="114.0" y="725" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Persist analysis</text>
+<text x="88.0" y="751" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Features + both results as JSON</text>
+<text x="88.0" y="768" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">analyses row linked to patient_id</text>
+<rect x="367.5" y="694" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="393.5" cy="720" r="11" fill="#b45309"/>
+<text x="393.5" y="724" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">18</text>
+<text x="413.5" y="725" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Results page</text>
+<text x="387.5" y="751" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Verdict · epoch breakdown · biomarkers</text>
+<rect x="667.0" y="694" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="693.0" cy="720" r="11" fill="#b45309"/>
+<text x="693.0" y="724" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">19</text>
+<text x="713.0" y="725" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Report page</text>
+<text x="687.0" y="751" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Formal screening report with disclaimers</text>
+<rect x="966.5" y="694" width="265.5" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="992.5" cy="720" r="11" fill="#b45309"/>
+<text x="992.5" y="724" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">20</text>
+<text x="1012.5" y="725" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Export</text>
+<text x="986.5" y="751" font-size="11" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Download PDF (html2pdf.js) or print</text>
+<line x1="339.5" y1="739.0" x2="361.5" y2="739.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="639.0" y1="739.0" x2="661.0" y2="739.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="938.5" y1="739.0" x2="960.5" y2="739.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="1099.25" y1="260" x2="1099.25" y2="294" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="200.75" y1="392" x2="200.75" y2="426" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="1099.25" y1="524" x2="1099.25" y2="558" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="200.75" y1="656" x2="200.75" y2="690" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="68" y="806" font-size="11" font-weight="400" fill="#94a3b8" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">◇ = decision point.   Every patient-scoped route re-verifies ownership before reading or writing.   Steps 9–16 (the EEG → ML chain) are frozen — the doctor-centred refactor did not alter them.</text>
+<rect x="40" y="838" width="1220" height="316" rx="12" fill="#f7f5ff" stroke="#ddd6fe" stroke-width="1.5"/>
+<rect x="60" y="852" width="9" height="9" rx="2" fill="#4338ca"/>
+<text x="78" y="861" font-size="13.5" font-weight="700" fill="#4338ca" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">B  ·  DESIGN METHODOLOGY  —  iterative / incremental development cycle</text>
+<rect x="68.0" y="876" width="177.33333333333334" height="106" rx="8" fill="#ffffff" stroke="#c7c9f0" stroke-width="1.5"/>
+<circle cx="92.0" cy="902" r="11" fill="#4338ca"/>
+<text x="92.0" y="906" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">1</text>
+<text x="111.0" y="906" font-size="10.5" font-weight="700" fill="#1e1b4b" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Requirement Analysis</text>
+<text x="84.0" y="934" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Scope the screening problem</text>
+<text x="84.0" y="951" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Stakeholders: doctor &amp; patient</text>
+<text x="84.0" y="968" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Research-prototype constraints</text>
+<line x1="249.33333333333334" y1="929.0" x2="261.33333333333337" y2="929.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="265.33333333333337" y="876" width="177.33333333333334" height="106" rx="8" fill="#ffffff" stroke="#c7c9f0" stroke-width="1.5"/>
+<circle cx="289.33333333333337" cy="902" r="11" fill="#4338ca"/>
+<text x="289.33333333333337" y="906" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">2</text>
+<text x="308.33333333333337" y="906" font-size="10.5" font-weight="700" fill="#1e1b4b" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">System Design</text>
+<text x="281.33333333333337" y="934" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Layered 3-tier architecture</text>
+<text x="281.33333333333337" y="951" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">ER schema and page inventory</text>
+<text x="281.33333333333337" y="968" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">14 Jinja templates</text>
+<line x1="446.66666666666674" y1="929.0" x2="458.6666666666667" y2="929.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="462.6666666666667" y="876" width="177.33333333333334" height="106" rx="8" fill="#ffffff" stroke="#c7c9f0" stroke-width="1.5"/>
+<circle cx="486.6666666666667" cy="902" r="11" fill="#4338ca"/>
+<text x="486.6666666666667" y="906" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">3</text>
+<text x="505.6666666666667" y="906" font-size="10.5" font-weight="700" fill="#1e1b4b" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Implementation</text>
+<text x="478.6666666666667" y="934" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Flask routes and session auth</text>
+<text x="478.6666666666667" y="951" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">neuro/ modules, one concern each</text>
+<text x="478.6666666666667" y="968" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Templates and static assets</text>
+<line x1="644.0" y1="929.0" x2="656.0" y2="929.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="660.0" y="876" width="177.33333333333334" height="106" rx="8" fill="#ffffff" stroke="#c7c9f0" stroke-width="1.5"/>
+<circle cx="684.0" cy="902" r="11" fill="#4338ca"/>
+<text x="684.0" y="906" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">4</text>
+<text x="703.0" y="906" font-size="10.5" font-weight="700" fill="#1e1b4b" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Model Development</text>
+<text x="676.0" y="934" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Dataset: OpenNeuro ds004504</text>
+<text x="676.0" y="951" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">StandardScaler + Log. Regression</text>
+<text x="676.0" y="968" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Artifacts saved as .joblib</text>
+<line x1="841.3333333333334" y1="929.0" x2="853.3333333333334" y2="929.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="857.3333333333334" y="876" width="177.33333333333334" height="106" rx="8" fill="#ffffff" stroke="#c7c9f0" stroke-width="1.5"/>
+<circle cx="881.3333333333334" cy="902" r="11" fill="#4338ca"/>
+<text x="881.3333333333334" y="906" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">5</text>
+<text x="900.3333333333334" y="906" font-size="10.5" font-weight="700" fill="#1e1b4b" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Testing &amp; Validation</text>
+<text x="873.3333333333334" y="934" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Module and integration checks</text>
+<text x="873.3333333333334" y="951" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Cross-doctor isolation (404)</text>
+<text x="873.3333333333334" y="968" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">End-to-end upload harness</text>
+<line x1="1038.6666666666667" y1="929.0" x2="1050.6666666666667" y2="929.0" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="1054.6666666666667" y="876" width="177.33333333333334" height="106" rx="8" fill="#ffffff" stroke="#c7c9f0" stroke-width="1.5"/>
+<circle cx="1078.6666666666667" cy="902" r="11" fill="#4338ca"/>
+<text x="1078.6666666666667" y="906" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">6</text>
+<text x="1097.6666666666667" y="906" font-size="10.5" font-weight="700" fill="#1e1b4b" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Deployment &amp; Evaluation</text>
+<text x="1070.6666666666667" y="934" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Local Anaconda runtime</text>
+<text x="1070.6666666666667" y="951" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Metrics page and reports</text>
+<text x="1070.6666666666667" y="968" font-size="9.5" font-weight="400" fill="#5b6b82" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Findings feed next iteration</text>
+<path d="M 1143.3333333333335 984 L 1143.3333333333335 1024 L 156.66666666666669 1024 L 156.66666666666669 988" fill="none" stroke="#4338ca" stroke-width="1.8" marker-end="url(#ahb)"/>
+<text x="650.0000000000001" y="1041" font-size="10.5" font-weight="600" fill="#4338ca" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">iterate — testing and evaluation findings revise requirements, design and model tuning</text>
+<rect x="68.0" y="1056" width="277.5" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="84.0" y="1079" font-size="11" font-weight="700" fill="#334155" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Modularity</text>
+<text x="84.0" y="1098" font-size="10" font-weight="400" fill="#64748b" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">One concern per module; db.py is</text>
+<text x="84.0" y="1114" font-size="10" font-weight="400" fill="#64748b" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">the only gateway to SQLite</text>
+<rect x="363.5" y="1056" width="277.5" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="379.5" y="1079" font-size="11" font-weight="700" fill="#334155" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Security by default</text>
+<text x="379.5" y="1098" font-size="10" font-weight="400" fill="#64748b" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Hashed passwords, signed sessions,</text>
+<text x="379.5" y="1114" font-size="10" font-weight="400" fill="#64748b" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">server-side ownership guards</text>
+<rect x="659.0" y="1056" width="277.5" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="675.0" y="1079" font-size="11" font-weight="700" fill="#334155" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Reproducibility</text>
+<text x="675.0" y="1098" font-size="10" font-weight="400" fill="#64748b" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Fixed hyper-parameters, persisted</text>
+<text x="675.0" y="1114" font-size="10" font-weight="400" fill="#64748b" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">artifacts, no retraining on request</text>
+<rect x="954.5" y="1056" width="277.5" height="62" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="970.5" y="1079" font-size="11" font-weight="700" fill="#334155" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Honest reporting</text>
+<text x="970.5" y="1098" font-size="10" font-weight="400" fill="#64748b" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Supervised ML vs. explicit heuristic,</text>
+<text x="970.5" y="1114" font-size="10" font-weight="400" fill="#64748b" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">labelled dataset and prototype caveat</text>
+<text x="40" y="1178" font-size="11" font-weight="400" fill="#94a3b8" text-anchor="start" font-family="Segoe UI,Arial,sans-serif">Iterative model: each cycle adds a working increment, verified end-to-end; the trained model is frozen once validated so later web-layer work cannot alter predictions.</text>
+</svg>

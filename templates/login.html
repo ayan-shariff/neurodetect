@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Login – NeuroDetect{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="auth-wrap">
+    <div class="card">
+      <div class="eyebrow">Welcome back</div>
+      <h2 style="margin-top:0">Doctor Login</h2>
+      <p class="muted" style="margin-top:-6px">Access your dashboard and patients.</p>
+      <form method="post" action="{{ url_for('login') }}{{ '?next=' + request.args.get('next') if request.args.get('next') }}">
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input class="input" type="email" id="email" name="email"
+                 value="{{ form.email or '' }}" required autofocus>
+        </div>
+        <div class="form-row">
+          <label for="password">Password</label>
+          <input class="input" type="password" id="password" name="password" required>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg" type="submit">Login</button>
+      </form>
+      <p class="muted center" style="margin-bottom:0;margin-top:16px">
+        No account? <a href="{{ url_for('register') }}">Create one</a>.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "base.html" %} {% block title %}About – NeuroDetect{% endblock %} {%
+block content %}
+<div class="container section">
+  <div class="eyebrow">About the project</div>
+  <h2>NeuroDetect</h2>
+  <p class="lead" style="max-width: 760px">
+    An AI-assisted EEG analysis platform designed to support early screening of
+    Alzheimer's-related abnormalities and depression-related risk patterns.
+  </p>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>🔍 Problem</h3>
+      <p>
+        Early detection of neurological and mental-health disorders is
+        challenging. MRI/PET imaging can be expensive and less accessible, and
+        manual EEG interpretation is time-consuming and requires expert
+        knowledge. Yet EEG contains measurable biomarkers of brain activity.
+      </p>
+    </div>
+    <div class="card">
+      <h3>💡 Solution</h3>
+      <p>
+        NeuroDetect automates resting-state EEG analysis using signal processing
+        and machine learning, providing a fast, non-invasive
+        <b>screening-support and decision-support</b> workflow — from upload and
+        visualization through feature extraction, classification and an
+        automatic PDF report.
+      </p>
+    </div>
+    <div class="card">
+      <h3>🧬 EEG Biomarkers</h3>
+      <ul>
+        <li>
+          <b>Regional band power</b> — relative delta / theta / alpha / beta
+          power over five scalp regions (frontal, central, temporal, parietal,
+          occipital).
+        </li>
+        <li>
+          <b>Theta/alpha ratio</b> — an EEG "slowing" marker computed per
+          region.
+        </li>
+        <li>
+          <b>Alpha coherence</b> — functional connectivity between electrode
+          pairs (e.g. O1–Fz, F3–P3).
+        </li>
+        <li>
+          <b>Alpha Asymmetry</b> — occipital left/right alpha difference
+          (depression-risk biomarker, kept separate from the Alzheimer's model).
+        </li>
+      </ul>
+      <p class="muted" style="font-size: 0.9rem">
+        Increased slow-wave (delta/theta) power, reduced alpha and reduced
+        coherence are patterns associated with abnormal EEG in Alzheimer's
+        research.
+      </p>
+    </div>
+    <div class="card">
+      <h3>🤖 Machine Learning</h3>
+      <p>
+        Alzheimer's screening uses an
+        <b>explainable classifier</b> (scikit-learn) chosen automatically by
+        <b>subject-grouped cross-validation</b> from several candidates —
+        logistic regression, LDA, linear/RBF SVM, random forest, k-NN and
+        nearest-centroid — over a curated <b>11-channel montage</b>. The EEG is
+        split into <b>10-second epochs</b>; each epoch is classified as
+        <b>Control</b> or <b>Abnormal</b>, and the abnormal-epoch percentage
+        summarizes the recording. Depression risk is indicated from the
+        <b>alpha-asymmetry</b> biomarker via a transparent threshold heuristic.
+      </p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 18px">
+    <h3>🛠 Technology</h3>
+    <div class="chips">
+      <span class="chip">Python 3.10.9</span><span class="chip">Flask</span
+      ><span class="chip">MNE-Python</span> <span class="chip">SciPy</span
+      ><span class="chip">Scikit-learn</span><span class="chip">NumPy</span>
+      <span class="chip">Pandas</span><span class="chip">Joblib</span
+      ><span class="chip">Matplotlib</span> <span class="chip">html2pdf.js</span
+      ><span class="chip">Anaconda</span>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 18px">
+    <h3>📚 Dataset</h3>
+    <p>
+      <b>OpenNeuro ds004504</b> is a resting-state EEG dataset used in
+      <b>Alzheimer's-related</b> EEG classification research (Alzheimer's /
+      frontotemporal dementia / healthy controls). It is <b>not</b> a depression
+      dataset — in NeuroDetect it informs the Alzheimer's screening approach,
+      while depression risk is derived separately from the alpha-asymmetry
+      biomarker.
+    </p>
+    <div class="infobox">
+      <div><b>Model training.</b> The classifier is trained on the
+      <b>real OpenNeuro ds004504 EEG dataset</b>, using its Alzheimer's and
+      healthy-control subjects (the frontotemporal- dementia group is excluded).
+      Features are extracted per 10-second epoch with the
+      <b>same preprocessing and feature code used at inference</b>. Training and
+      testing are split at the <b>subject level</b>, so no subject appears in
+      both sets (preventing data leakage); the model, feature selection and
+      hyper-parameters are chosen only by cross-validation on the training
+      subjects, and the held-out test subjects are evaluated once. Every number
+      on the Metrics page is an honest result computed from held-out data —
+      nothing is hand-entered.
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

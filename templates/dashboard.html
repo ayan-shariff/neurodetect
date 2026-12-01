@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – NeuroDetect{% endblock %}
+{% block content %}
+<div class="container section" style="padding-top:34px">
+
+  {% if active == 'newanalysis' %}
+    <div class="eyebrow">New analysis</div>
+    <h2 style="margin-bottom:4px">Select a Patient</h2>
+    <p class="muted">An EEG analysis is always linked to a patient. Choose one below, or
+       <a href="{{ url_for('patient_new') }}">add a new patient</a> first.</p>
+  {% elif active == 'patients' %}
+    <div class="eyebrow">Patient records</div>
+    <h2 style="margin-bottom:4px">My Patients</h2>
+    <p class="muted">Patients registered under your account.</p>
+  {% else %}
+    <div class="eyebrow">Doctor dashboard</div>
+    <h2 style="margin-bottom:4px">Welcome, Dr. {{ current_user.full_name }}</h2>
+    <p class="muted">
+      {% if current_user.hospital %}{{ current_user.hospital }} · {% endif %}
+      Manage your patients and run EEG screening analyses.</p>
+  {% endif %}
+
+  <div class="detail-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px;margin-bottom:22px">
+    <div class="stat"><div class="v">{{ patients|length }}</div><div class="k">Patients</div></div>
+    <div class="stat"><div class="v">{{ n_analyses }}</div><div class="k">Analyses</div></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <h3 style="margin:0">My Patients</h3>
+      <a class="btn btn-primary" href="{{ url_for('patient_new') }}">+ Add Patient</a>
+    </div>
+
+    {% if patients %}
+    <div class="table-wrap" style="margin-top:14px">
+      <table class="tbl">
+        <thead>
+          <tr><th>Code</th><th>Name</th><th>Age</th><th>Gender</th>
+              <th style="text-align:right">Analyses</th><th style="text-align:right">Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for p in patients %}
+          <tr>
+            <td class="mono">{{ p.patient_code }}</td>
+            <td><b>{{ p.full_name }}</b></td>
+            <td>{{ p.age if p.age is not none else '—' }}</td>
+            <td>{{ p.gender or '—' }}</td>
+            <td style="text-align:right">{{ p.n_analyses }}</td>
+            <td style="text-align:right;white-space:nowrap">
+              <a class="btn btn-ghost" href="{{ url_for('patient_detail', patient_id=p.id) }}">Open</a>
+              <a class="btn btn-primary" href="{{ url_for('patient_analysis', patient_id=p.id) }}">New Analysis</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="muted" style="margin-top:14px">No patients yet. Click
+       <b>+ Add Patient</b> to register your first patient and begin screening.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

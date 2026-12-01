@@ -1,0 +1,28 @@
+# Core web framework
+Flask==3.1.0
+Werkzeug==3.1.3
+
+# EEG loading + signal processing
+mne==1.12.1
+scipy==1.15.3
+numpy==2.1.3
+pandas==2.2.3
+requests==2.32.3
+
+# Machine learning
+scikit-learn==1.6.1
+joblib==1.4.2
+
+# Explainable AI for the deployed linear classifier. The application also has
+# a mathematically exact linear-SHAP fallback if this optional runtime cannot be
+# imported, and never substitutes a surrogate model.
+shap==0.46.0; python_version < "3.12"
+shap==0.54.1; python_version >= "3.12"
+
+# Visualization (server-side, headless Agg backend)
+matplotlib==3.10.0
+
+# NOTE
+# The project targets Python 3.10.9 (Anaconda). It was verified on the
+# Anaconda base interpreter (Python 3.13) with the versions pinned above.
+# html2pdf.js is vendored under static/js/vendor/ (no pip package needed).
